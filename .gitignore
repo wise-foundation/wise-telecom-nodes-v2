@@ -34,3 +34,6 @@ docs/
 
 # Local referral sandbox (anvil log and pid, broadcast records of the forge runs)
 .sandbox/
+
+# Registry import lists (fetched by MigrateReferralRegistry from the registry event log)
+config/registry-import.*.json
