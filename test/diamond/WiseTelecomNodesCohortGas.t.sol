@@ -1449,11 +1449,9 @@ contract WiseTelecomNodesCohortGasTest is DiamondTestHarness {
             false
         );
 
-        vm.prank(
-            user1
-        );
-
-        bridgeDst.transfer(
+        _moveUnseen(
+            bridgeDst,
+            user1,
             outsider,
             DIP_AMOUNT
         );
