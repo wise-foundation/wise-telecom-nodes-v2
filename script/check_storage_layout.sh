@@ -234,7 +234,31 @@ else
     fail=1
 fi
 
+# Successor registry diamond (pending, never deployed): the entry
+# contract and its five facets must share one layout. It gets a snapshot
+# when it is first deployed; until then only the equality is proven.
+REGISTRY_DIR="src/registry/pending"
+REGISTRY_DIAMOND="$REGISTRY_DIR/ReferralRegistryV2.sol:ReferralRegistryV2"
+REGISTRY_FACETS=(
+    ReferralRegistryV2RecordFacet
+    ReferralRegistryV2SyncFacet
+    ReferralRegistryV2PayoutFacet
+    ReferralRegistryV2CorrectionFacet
+    ReferralRegistryV2AdminFacet
+)
+
+forge inspect "$REGISTRY_DIAMOND" storage-layout --json | normalize > "$tmp/registry.txt"
+
+for name in "${REGISTRY_FACETS[@]}"; do
+    forge inspect "$REGISTRY_DIR/$name.sol:$name" storage-layout --json         | normalize > "$tmp/$name.registry.txt"
+    if ! diff -u "$tmp/registry.txt" "$tmp/$name.registry.txt" > "$tmp/$name.registry.diff"; then
+        echo "REGISTRY STORAGE LAYOUT DRIFT: $name != ReferralRegistryV2"
+        cat "$tmp/$name.registry.diff"
+        fail=1
+    fi
+done
+
 if [ "$fail" -eq 0 ]; then
-    echo "storage layout OK: diamond + ${#FACETS[@]} facets identical, ${#PINNED_FACETS[@]} slim facets pinned correctly, snapshot matches ($(wc -l < "$tmp/diamond.txt") entries); hub + ${#HUB_FACETS[@]} facets identical, hub snapshot matches ($(wc -l < "$tmp/hub.txt") entries)"
+    echo "storage layout OK: diamond + ${#FACETS[@]} facets identical, ${#PINNED_FACETS[@]} slim facets pinned correctly, snapshot matches ($(wc -l < "$tmp/diamond.txt") entries); hub + ${#HUB_FACETS[@]} facets identical, hub snapshot matches ($(wc -l < "$tmp/hub.txt") entries); successor registry + ${#REGISTRY_FACETS[@]} facets identical ($(wc -l < "$tmp/registry.txt") entries)"
 fi
 exit "$fail"
