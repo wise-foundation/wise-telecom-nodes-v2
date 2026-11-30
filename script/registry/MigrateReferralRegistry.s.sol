@@ -118,8 +118,8 @@ interface IPausedVault {
 ///                         proves the simulation only.
 ///
 /// Between `swap()` and `finish()` the vaults of the chain are disarmed. A bridge or a move
-/// that arrives in that span drops the book it carries, which the sending vault has already
-/// taken out of the referrer's book, and a deposit would earn its referrer nothing. The pause
+/// that arrives in that span with a book is refused until the re-arm (the sending vault
+/// has taken it out of the referrer's book), and a deposit would credit no referrer. The pause
 /// of every vault on every chain closes both: nothing is deposited, moved or bridged while any
 /// chain is in its span. `swap()` and `finish()` refuse a chain with an open vault; that the
 /// other chains are paused and that the messages in flight have landed is the operator's check.
