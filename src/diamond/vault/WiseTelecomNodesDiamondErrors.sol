@@ -218,4 +218,6 @@ abstract contract WiseTelecomNodesDiamondErrors {
     error FlushCadenceActive();
 
     error FlushBookNotAdvanced();
+
+    error CohortDisarmOutOfGas();
 }
