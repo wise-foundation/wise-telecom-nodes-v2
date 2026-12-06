@@ -6,18 +6,18 @@ import {Test} from "forge-std/Test.sol";
 
 import {IReferralRegistryV2Surface} from "./utils/IReferralRegistryV2Surface.sol";
 import {ReferralRegistryV2Fixture} from "./utils/ReferralRegistryV2Fixture.sol";
-import {ReferralRegistryV2} from "../../../src/registry/pending/ReferralRegistryV2.sol";
-import {ReferralRegistryV2Declarations} from "../../../src/registry/pending/ReferralRegistryV2Declarations.sol";
-import {ReferralRegistryV2RecordFacet} from "../../../src/registry/pending/ReferralRegistryV2RecordFacet.sol";
-import {ReferralRegistryV2Selectors} from "../../../script/registry/ReferralRegistryV2Selectors.sol";
-import {NotMaster} from "../../../src/diamond/shared/OwnableMaster.sol";
+import {ReferralRegistryV2} from "../../src/registry/ReferralRegistryV2.sol";
+import {ReferralRegistryV2Declarations} from "../../src/registry/ReferralRegistryV2Declarations.sol";
+import {ReferralRegistryV2RecordFacet} from "../../src/registry/ReferralRegistryV2RecordFacet.sol";
+import {ReferralRegistryV2Selectors} from "../../script/registry/ReferralRegistryV2Selectors.sol";
+import {NotMaster} from "../../src/diamond/shared/OwnableMaster.sol";
 
 import {
     FacetNotFound,
     NoSelectorChangeQueued,
     SelectorTimelockNotElapsed,
     OnlyDelegateCall
-} from "../../../src/diamond/shared/DiamondErrors.sol";
+} from "../../src/diamond/shared/DiamondErrors.sol";
 
 import {IAny2EVMMessageReceiver} from "@chainlink/contracts-ccip/contracts/interfaces/IAny2EVMMessageReceiver.sol";
 import {IERC165} from "@openzeppelin/contracts/utils/introspection/IERC165.sol";

@@ -283,6 +283,49 @@ abstract contract VaultConfig is CCIPConfig {
         registry = vm.parseJsonAddress(json, ".registry");
     }
 
+    function _currentRegistryPath(
+        string memory _network
+    )
+        internal
+        pure
+        returns (string memory)
+    {
+        return string.concat(
+            "config/registry-successor.",
+            _network,
+            ".json"
+        );
+    }
+
+    function _currentRegistryConfigExists(
+        string memory _network
+    )
+        internal
+        returns (bool)
+    {
+        return vm.exists(
+            _currentRegistryPath(
+                _network
+            )
+        );
+    }
+
+    function _loadCurrentRegistry(
+        string memory _network
+    )
+        internal
+        view
+        returns (address registry)
+    {
+        string memory json = vm.readFile(
+            _currentRegistryPath(
+                _network
+            )
+        );
+
+        registry = vm.parseJsonAddress(json, ".registry");
+    }
+
     function _hubPath(
         string memory _network
     )

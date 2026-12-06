@@ -5,15 +5,15 @@ pragma solidity =0.8.36;
 import {Test} from "forge-std/Test.sol";
 import {Vm} from "forge-std/Vm.sol";
 
-import {ReferralRegistry} from "../../../src/registry/ReferralRegistry.sol";
+import {ReferralRegistry} from "../../src/registry/ReferralRegistry.sol";
 import {IReferralRegistryV2Surface} from "./utils/IReferralRegistryV2Surface.sol";
 import {ReferralRegistryV2Fixture} from "./utils/ReferralRegistryV2Fixture.sol";
-import {ReferralRegistryV2Declarations} from "../../../src/registry/pending/ReferralRegistryV2Declarations.sol";
-import {ReferralRegistryDeclarations} from "../../../src/registry/ReferralRegistryDeclarations.sol";
+import {ReferralRegistryV2Declarations} from "../../src/registry/ReferralRegistryV2Declarations.sol";
+import {ReferralRegistryDeclarations} from "../../src/registry/ReferralRegistryDeclarations.sol";
 
 import {Client} from "@chainlink/contracts-ccip/contracts/libraries/Client.sol";
 
-import {MockFlipVault} from "../ReferralRegistrySync.t.sol";
+import {MockFlipVault} from "./ReferralRegistrySync.t.sol";
 
 /**
  * @dev Tracked vault stand-in whose answer to every call is one byte, so

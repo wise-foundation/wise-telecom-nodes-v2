@@ -73,7 +73,7 @@ import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 ///   PREFLIGHT_PHASE=0 VAULT_PRODUCT=usdg forge script script/preflight/ReferralPreflight.s.sol:ReferralPreflight --sig "vault()" --rpc-url robinhood
 contract ReferralPreflight is ReferralPreflightVault {
 
-    string internal constant REGISTRY_ARTIFACT = "out/ReferralRegistry.sol/ReferralRegistry.json";
+    string internal constant REGISTRY_ARTIFACT = "out/ReferralRegistryV2.sol/ReferralRegistryV2.json";
 
     string internal constant HUB_ARTIFACT = "out/ReferralHub.sol/ReferralHub.json";
 
@@ -194,7 +194,7 @@ contract ReferralPreflight is ReferralPreflightVault {
             _due(
                 1,
                 scope,
-                "registry deployed (config/registry record)"
+                "registry deployed (config/registry-successor record)"
             );
 
             return;

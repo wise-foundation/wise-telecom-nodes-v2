@@ -7,7 +7,7 @@ import {Test} from "forge-std/Test.sol";
 import {IReferralRegistryV2Surface} from "../utils/IReferralRegistryV2Surface.sol";
 import {ReferralRegistryV2Fixture} from "../utils/ReferralRegistryV2Fixture.sol";
 
-import {MockFlipVault} from "../../ReferralRegistrySync.t.sol";
+import {MockFlipVault} from "../ReferralRegistrySync.t.sol";
 
 /**
  * @dev Drives four standalone {IReferralRegistryV2Surface} instances (ranks 0

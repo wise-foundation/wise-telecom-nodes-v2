@@ -11,7 +11,9 @@ import {ReferralRegistry} from "../../src/registry/ReferralRegistry.sol";
 /// peer registry on a lane that actually exists. Run once per chain AFTER
 /// `DeployReferralRegistry.deploy()` has recorded every chain's registry address in
 /// `config/registry.<network>.json`; the peer table reads those files, so all four
-/// registries must be deployed before any peering runs.
+/// registries must be deployed before any peering runs. Since 2026-12-05 the peer table reads
+/// the successor registries of `config/registry-successor.<network>.json`, the registries every
+/// vault consults.
 ///
 /// Lane matrix: every pair among mainnet, base and arbitrum, plus robinhood to
 /// mainnet and base ONLY. NEVER register an arbitrum<->robinhood sync peer: that
@@ -48,7 +50,7 @@ contract RegisterRegistrySyncPeers is VaultConfig {
         string memory network = _networkName();
 
         ReferralRegistry registry = ReferralRegistry(
-            _loadRegistry(
+            _loadCurrentRegistry(
                 network
             )
         );
@@ -83,7 +85,7 @@ contract RegisterRegistrySyncPeers is VaultConfig {
 
         for (uint256 i; i < remotes.length; ++i) {
 
-            if (_registryConfigExists(remotes[i]) == false) {
+            if (_currentRegistryConfigExists(remotes[i]) == false) {
                 console2.log(
                     "skipping (no registry config)",
                     remotes[i]
@@ -92,7 +94,7 @@ contract RegisterRegistrySyncPeers is VaultConfig {
                 continue;
             }
 
-            address remoteRegistry = _loadRegistry(
+            address remoteRegistry = _loadCurrentRegistry(
                 remotes[i]
             );
 
@@ -138,7 +140,7 @@ contract RegisterRegistrySyncPeers is VaultConfig {
         string memory network = _networkName();
 
         ReferralRegistry registry = ReferralRegistry(
-            _loadRegistry(
+            _loadCurrentRegistry(
                 network
             )
         );
@@ -168,7 +170,7 @@ contract RegisterRegistrySyncPeers is VaultConfig {
         string memory network = _networkName();
 
         ReferralRegistry registry = ReferralRegistry(
-            _loadRegistry(
+            _loadCurrentRegistry(
                 network
             )
         );

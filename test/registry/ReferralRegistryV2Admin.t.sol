@@ -6,9 +6,9 @@ import {Test} from "forge-std/Test.sol";
 
 import {IReferralRegistryV2Surface} from "./utils/IReferralRegistryV2Surface.sol";
 import {ReferralRegistryV2Fixture} from "./utils/ReferralRegistryV2Fixture.sol";
-import {ReferralRegistryDeclarations} from "../../../src/registry/ReferralRegistryDeclarations.sol";
-import {NotMaster} from "../../../src/diamond/shared/OwnableMaster.sol";
-import {NotProposed} from "../../../src/diamond/shared/OwnableMaster.sol";
+import {ReferralRegistryDeclarations} from "../../src/registry/ReferralRegistryDeclarations.sol";
+import {NotMaster} from "../../src/diamond/shared/OwnableMaster.sol";
+import {NotProposed} from "../../src/diamond/shared/OwnableMaster.sol";
 
 /**
  * @dev Admin/access-control suite for {IReferralRegistryV2Surface}: the

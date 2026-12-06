@@ -760,7 +760,7 @@ contract VaultSystemIsolationMainnetFork is VaultSystemIsolationForkBase {
         ReferralRegistry registry = ReferralRegistry(
             vm.parseJsonAddress(
                 vm.readFile(
-                    "config/registry.mainnet.json"
+                    "config/registry-successor.mainnet.json"
                 ),
                 ".registry"
             )

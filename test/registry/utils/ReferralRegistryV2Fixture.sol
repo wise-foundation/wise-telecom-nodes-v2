@@ -3,7 +3,7 @@
 pragma solidity =0.8.36;
 
 import {IReferralRegistryV2Surface} from "./IReferralRegistryV2Surface.sol";
-import {ReferralRegistryV2Selectors} from "../../../../script/registry/ReferralRegistryV2Selectors.sol";
+import {ReferralRegistryV2Selectors} from "../../../script/registry/ReferralRegistryV2Selectors.sol";
 
 /**
  * @dev Deploys the registry diamond through the same routine the

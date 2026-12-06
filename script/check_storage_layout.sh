@@ -234,10 +234,11 @@ else
     fail=1
 fi
 
-# Successor registry diamond (pending, never deployed): the entry
-# contract and its five facets must share one layout. It gets a snapshot
-# when it is first deployed; until then only the equality is proven.
-REGISTRY_DIR="src/registry/pending"
+# Successor registry diamond (deployed on all four chains, the registry of
+# every vault since 2026-12-05): the entry contract and its five facets
+# must share one layout. Only the equality is proven; no layout snapshot
+# is committed for it yet.
+REGISTRY_DIR="src/registry"
 REGISTRY_DIAMOND="$REGISTRY_DIR/ReferralRegistryV2.sol:ReferralRegistryV2"
 REGISTRY_FACETS=(
     ReferralRegistryV2RecordFacet

@@ -2,7 +2,7 @@
 
 pragma solidity =0.8.36;
 
-import {ReferralRegistryDeclarations} from "../ReferralRegistryDeclarations.sol";
+import {ReferralRegistryDeclarations} from "./ReferralRegistryDeclarations.sol";
 
 /**
  * @dev The storage the successor registry adds behind the unchanged

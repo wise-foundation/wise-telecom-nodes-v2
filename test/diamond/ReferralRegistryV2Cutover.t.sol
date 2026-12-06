@@ -10,9 +10,9 @@ import {AdminFacet} from "../../src/diamond/vault/facets/AdminFacet.sol";
 import {BridgeFacet} from "../../src/diamond/vault/facets/BridgeFacet.sol";
 import {ReferralFacet} from "../../src/diamond/vault/facets/ReferralFacet.sol";
 import {ReferralRegistry} from "../../src/registry/ReferralRegistry.sol";
-import {IReferralRegistryV2Surface} from "../registry/pending/utils/IReferralRegistryV2Surface.sol";
-import {ReferralRegistryV2Fixture} from "../registry/pending/utils/ReferralRegistryV2Fixture.sol";
-import {ReferralRegistryV2Declarations} from "../../src/registry/pending/ReferralRegistryV2Declarations.sol";
+import {IReferralRegistryV2Surface} from "../registry/utils/IReferralRegistryV2Surface.sol";
+import {ReferralRegistryV2Fixture} from "../registry/utils/ReferralRegistryV2Fixture.sol";
+import {ReferralRegistryV2Declarations} from "../../src/registry/ReferralRegistryV2Declarations.sol";
 
 import {WiseTelecomNodesCohortBridgeCarryTest} from "./WiseTelecomNodesCohortBridgeCarry.t.sol";
 

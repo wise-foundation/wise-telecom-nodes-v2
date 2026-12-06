@@ -2,12 +2,12 @@
 
 pragma solidity =0.8.36;
 
-import {ReferralRegistryV2} from "../../src/registry/pending/ReferralRegistryV2.sol";
-import {ReferralRegistryV2RecordFacet} from "../../src/registry/pending/ReferralRegistryV2RecordFacet.sol";
-import {ReferralRegistryV2SyncFacet} from "../../src/registry/pending/ReferralRegistryV2SyncFacet.sol";
-import {ReferralRegistryV2PayoutFacet} from "../../src/registry/pending/ReferralRegistryV2PayoutFacet.sol";
-import {ReferralRegistryV2CorrectionFacet} from "../../src/registry/pending/ReferralRegistryV2CorrectionFacet.sol";
-import {ReferralRegistryV2AdminFacet} from "../../src/registry/pending/ReferralRegistryV2AdminFacet.sol";
+import {ReferralRegistryV2} from "../../src/registry/ReferralRegistryV2.sol";
+import {ReferralRegistryV2RecordFacet} from "../../src/registry/ReferralRegistryV2RecordFacet.sol";
+import {ReferralRegistryV2SyncFacet} from "../../src/registry/ReferralRegistryV2SyncFacet.sol";
+import {ReferralRegistryV2PayoutFacet} from "../../src/registry/ReferralRegistryV2PayoutFacet.sol";
+import {ReferralRegistryV2CorrectionFacet} from "../../src/registry/ReferralRegistryV2CorrectionFacet.sol";
+import {ReferralRegistryV2AdminFacet} from "../../src/registry/ReferralRegistryV2AdminFacet.sol";
 
 /// @title ReferralRegistryV2Selectors
 /// @notice The facet selector groups of the {ReferralRegistryV2} diamond, in the

@@ -39,7 +39,9 @@ import {WiseTelecomNodesDiamondSelectors} from "./WiseTelecomNodesDiamondSelecto
 ///
 /// Prerequisite (once per CHAIN, not per vault): {DeployReferralRegistry} has deployed the
 /// chain's registry, allowlisted this diamond, and recorded the address in
-/// `config/registry.<network>.json`; `propose()` fail-fasts if not.
+/// `config/registry.<network>.json`; `propose()` fail-fasts if not. Since 2026-12-05 every
+/// vault consults the chain's successor registry, so every registry this script reads comes
+/// from `config/registry-successor.<network>.json`.
 ///
 /// TWO chained 3-day clocks per vault; the pointer trio selectors are NEW (not
 /// genesis-routed), so `proposeReferralRegistry` only exists on the diamond after the
@@ -177,7 +179,7 @@ contract UpgradeReferralRegistry is VaultConfig {
         );
 
         ReferralRegistry registry = ReferralRegistry(
-            _loadRegistry(
+            _loadCurrentRegistry(
                 _networkName()
             )
         );
@@ -521,7 +523,7 @@ contract UpgradeReferralRegistry is VaultConfig {
             _networkName()
         );
 
-        address registry = _loadRegistry(
+        address registry = _loadCurrentRegistry(
             _networkName()
         );
 
@@ -631,7 +633,7 @@ contract UpgradeReferralRegistry is VaultConfig {
             _networkName()
         );
 
-        address registry = _loadRegistry(
+        address registry = _loadCurrentRegistry(
             _networkName()
         );
 
@@ -691,7 +693,7 @@ contract UpgradeReferralRegistry is VaultConfig {
         );
 
         ReferralRegistry registry = ReferralRegistry(
-            _loadRegistry(
+            _loadCurrentRegistry(
                 _networkName()
             )
         );
@@ -999,7 +1001,7 @@ contract UpgradeReferralRegistry is VaultConfig {
             _networkName()
         );
 
-        address registry = _loadRegistry(
+        address registry = _loadCurrentRegistry(
             _networkName()
         );
 

@@ -8,9 +8,9 @@ import {VaultConfig} from "../vault/VaultConfig.sol";
 import {ReferralRegistryV2Selectors} from "./ReferralRegistryV2Selectors.sol";
 
 import {ReferralRegistry} from "../../src/registry/ReferralRegistry.sol";
-import {ReferralRegistryV2} from "../../src/registry/pending/ReferralRegistryV2.sol";
-import {ReferralRegistryV2AdminFacet} from "../../src/registry/pending/ReferralRegistryV2AdminFacet.sol";
-import {ReferralRegistryV2RecordFacet} from "../../src/registry/pending/ReferralRegistryV2RecordFacet.sol";
+import {ReferralRegistryV2} from "../../src/registry/ReferralRegistryV2.sol";
+import {ReferralRegistryV2AdminFacet} from "../../src/registry/ReferralRegistryV2AdminFacet.sol";
+import {ReferralRegistryV2RecordFacet} from "../../src/registry/ReferralRegistryV2RecordFacet.sol";
 import {AdminFacet} from "../../src/diamond/vault/facets/AdminFacet.sol";
 import {CohortRecorderFacet} from "../../src/diamond/vault/facets/CohortRecorderFacet.sol";
 

@@ -4,7 +4,7 @@ pragma solidity =0.8.36;
 
 import {ReferralRegistryV2Declarations} from "./ReferralRegistryV2Declarations.sol";
 import {IReferralRegistrySource} from "./IReferralRegistrySource.sol";
-import {OwnableMaster} from "../../diamond/shared/OwnableMaster.sol";
+import {OwnableMaster} from "../diamond/shared/OwnableMaster.sol";
 
 import {IAny2EVMMessageReceiver} from "@chainlink/contracts-ccip/contracts/interfaces/IAny2EVMMessageReceiver.sol";
 import {IERC165} from "@openzeppelin/contracts/utils/introspection/IERC165.sol";
@@ -13,7 +13,7 @@ import {
     FacetNotFound,
     NoSelectorChangeQueued,
     SelectorTimelockNotElapsed
-} from "../../diamond/shared/DiamondErrors.sol";
+} from "../diamond/shared/DiamondErrors.sol";
 
 /**
  * @dev ReferralRegistryV2: the write-once referrer registry of one chain
