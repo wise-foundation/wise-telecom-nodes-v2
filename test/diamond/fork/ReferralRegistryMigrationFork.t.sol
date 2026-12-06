@@ -13,10 +13,10 @@ import {UpgradeCohortHookDisarmBlock} from "../../../script/diamond/UpgradeCohor
 import {WiseTelecomNodesDiamondErrors} from "../../../src/diamond/vault/WiseTelecomNodesDiamondErrors.sol";
 
 import {ReferralRegistry} from "../../../src/registry/ReferralRegistry.sol";
-import {ReferralRegistryV2} from "../../../src/registry/pending/ReferralRegistryV2.sol";
-import {ReferralRegistryV2Declarations} from "../../../src/registry/pending/ReferralRegistryV2Declarations.sol";
-import {ReferralRegistryV2RecordFacet} from "../../../src/registry/pending/ReferralRegistryV2RecordFacet.sol";
-import {ReferralRegistryV2SyncFacet} from "../../../src/registry/pending/ReferralRegistryV2SyncFacet.sol";
+import {ReferralRegistryV2} from "../../../src/registry/ReferralRegistryV2.sol";
+import {ReferralRegistryV2Declarations} from "../../../src/registry/ReferralRegistryV2Declarations.sol";
+import {ReferralRegistryV2RecordFacet} from "../../../src/registry/ReferralRegistryV2RecordFacet.sol";
+import {ReferralRegistryV2SyncFacet} from "../../../src/registry/ReferralRegistryV2SyncFacet.sol";
 import {AdminFacet} from "../../../src/diamond/vault/facets/AdminFacet.sol";
 import {ReferralFacet} from "../../../src/diamond/vault/facets/ReferralFacet.sol";
 import {CohortRecorderFacet} from "../../../src/diamond/vault/facets/CohortRecorderFacet.sol";

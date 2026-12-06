@@ -742,7 +742,7 @@ contract DeployReferralHub is VaultConfig {
             }
         }
 
-        if (_registryConfigExists(_spoke) == false) {
+        if (_currentRegistryConfigExists(_spoke) == false) {
 
             require(
                 flushSources == 0,
@@ -757,7 +757,7 @@ contract DeployReferralHub is VaultConfig {
             return;
         }
 
-        address registry = _loadRegistry(
+        address registry = _loadCurrentRegistry(
             _spoke
         );
 
@@ -828,7 +828,7 @@ contract DeployReferralHub is VaultConfig {
             console2.log("  flush source registered", label, vault, _hub.flushSourceChainId(chainSelector, vault) == chainId);
         }
 
-        if (_registryConfigExists(_spoke) == false) {
+        if (_currentRegistryConfigExists(_spoke) == false) {
             console2.log(
                 "  designation source",
                 _spoke,
@@ -838,7 +838,7 @@ contract DeployReferralHub is VaultConfig {
             return;
         }
 
-        address registry = _loadRegistry(
+        address registry = _loadCurrentRegistry(
             _spoke
         );
 

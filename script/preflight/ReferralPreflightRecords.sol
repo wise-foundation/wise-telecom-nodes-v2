@@ -1139,11 +1139,11 @@ abstract contract ReferralPreflightRecords is VaultConfig {
         internal
         returns (address)
     {
-        if (_registryConfigExists(_network) == false) {
+        if (_currentRegistryConfigExists(_network) == false) {
             return address(0);
         }
 
-        return _loadRegistry(
+        return _loadCurrentRegistry(
             _network
         );
     }

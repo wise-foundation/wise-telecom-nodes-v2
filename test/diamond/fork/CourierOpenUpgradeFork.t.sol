@@ -1128,7 +1128,7 @@ contract CourierOpenHubMainnetFork is Test {
 
         baseRegistry = vm.parseJsonAddress(
             vm.readFile(
-                "config/registry.base.json"
+                "config/registry-successor.base.json"
             ),
             ".registry"
         );

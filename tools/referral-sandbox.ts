@@ -162,7 +162,7 @@ function config(file: string, key: string): Address {
 
 const vault = (product: string) => config(`vault.${product}.mainnet.json`, "diamond");
 const usdOf = (product: string) => config(`vault.${product}.mainnet.json`, "usd");
-const registry = () => config("registry.mainnet.json", "registry");
+const registry = () => config("registry-successor.mainnet.json", "registry");
 const hub = () => config("hub.mainnet.json", "hub");
 
 const PUBLIC_MAINNET_RPCS = [

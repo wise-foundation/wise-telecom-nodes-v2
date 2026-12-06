@@ -24,7 +24,8 @@ table and paid in USDC on Ethereum mainnet. Three parts make it up:
 * **A referral registry per chain** (`src/registry/`): records the referrer of every depositor once,
   shared by every vault on the chain; the four registries exchange their records over Chainlink CCIP
   and the earliest assignment wins everywhere. Deployed on Ethereum, Base, Arbitrum and Robinhood
-  Chain on 2026-10-22.
+  Chain on 2026-10-22. On 2026-12-05 every vault moved to the successor registry of its chain,
+  `ReferralRegistryV2`, a diamond that took over every record; the first registries are superseded.
 * **Cohort facets on every vault** (`src/diamond/vault/facets/`): record, week by week, the
   referred and the own stake each referrer had present, and ship the closed weeks to the hub. They
   reach the live diamonds through the vaults' three day selector timelocks, in two rounds per vault.
@@ -76,7 +77,8 @@ src/
 │   │                   move, sweep, WISE burn, cashed interest, grace hooks, multicall)
 │   └── shared/         declarations, storage structs, helper bases
 ├── hub/                referral commission hub, live on Ethereum mainnet since 2026-10-22
-├── registry/           per chain referral registry, live on all four chains since 2026-10-22
+├── registry/           per chain referral registry and its successor diamond, the registry
+│                       of every vault on all four chains since 2026-12-05
 ├── legacy/             v2 vault + queue source, kept verbatim as the parity oracle
 ├── migration/          migratable extensions of the v2 contracts
 ├── migration-v3/       flashloan-backed evacuation contract used for the v2 cash-out
@@ -269,7 +271,7 @@ Four weeks have passed on the chain, each referrer has flushed twice, and the hu
 | Contract | Address |
 |---|---|
 | wtnUSDC vault | `0x7e1EFF4301defc24936470B30bd1c686D2a295dc` |
-| Referral registry | `0x294713C98E20F2120261201B7B74079bba2E3617` |
+| Referral registry | `0x10784f5d59a6a3f58da1Bcdf6e41be8d85A8Ed3d` |
 | Referral hub | `0x68D207E22037d1B0764a509C16c08310C539ce94` |
 | USDC | `0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48` |
 
@@ -280,7 +282,7 @@ The three reads a front end makes, as `cast` calls against the fork:
 ```bash
 export ETH_RPC_URL=http://127.0.0.1:8545
 VAULT=0x7e1EFF4301defc24936470B30bd1c686D2a295dc
-REGISTRY=0x294713C98E20F2120261201B7B74079bba2E3617
+REGISTRY=0x10784f5d59a6a3f58da1Bcdf6e41be8d85A8Ed3d
 HUB=0x68D207E22037d1B0764a509C16c08310C539ce94
 ALICE=0x70997970C51812dc3A010C7d01b50e0d17dc79C8   # account 1
 ACCOUNT2=0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC

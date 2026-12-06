@@ -3,7 +3,7 @@
 pragma solidity =0.8.36;
 
 import {ReferralRegistryV2Declarations} from "./ReferralRegistryV2Declarations.sol";
-import {IVaultCohortFlip} from "../IVaultCohortFlip.sol";
+import {IVaultCohortFlip} from "./IVaultCohortFlip.sol";
 
 import {Client} from "@chainlink/contracts-ccip/contracts/libraries/Client.sol";
 import {IRouterClient} from "@chainlink/contracts-ccip/contracts/interfaces/IRouterClient.sol";

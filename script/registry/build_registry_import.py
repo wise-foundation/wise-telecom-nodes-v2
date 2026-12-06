@@ -51,7 +51,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 CHAIN_ID = {"mainnet": 1, "base": 8453, "arbitrum": 42161, "robinhood": 4663}
 CONFIRMATIONS = {"mainnet": 64, "base": 300, "arbitrum": 2400, "robinhood": 5000}
 PUBLIC_SOURCE = {
-    "base": ("https://base-rpc.publicnode.com", 10000),
+    "base": ("https://base.gateway.tenderly.co", 1000),
     "robinhood": ("https://rpc.mainnet.chain.robinhood.com", 100000),
 }
 PAYOUT_TOPICS = {
@@ -62,7 +62,7 @@ PAYOUT_TOPICS = {
 
 def fetch_json(url, body=None):
     last = None
-    for attempt in range(6):
+    for attempt in range(12):
         try:
             req = urllib.request.Request(
                 url, body, {"Content-Type": "application/json", "User-Agent": "curl/8"}

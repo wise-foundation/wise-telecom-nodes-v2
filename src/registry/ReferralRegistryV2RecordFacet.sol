@@ -4,7 +4,7 @@ pragma solidity =0.8.36;
 
 import {ReferralRegistryV2FacetBase} from "./ReferralRegistryV2FacetBase.sol";
 import {IReferralRegistrySource} from "./IReferralRegistrySource.sol";
-import {CohortWeeks} from "../../diamond/shared/CohortWeeks.sol";
+import {CohortWeeks} from "../diamond/shared/CohortWeeks.sol";
 
 /**
  * @dev ReferralRegistryV2RecordFacet: the record lanes of the registry

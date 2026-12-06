@@ -7,7 +7,7 @@ import {Vm} from "forge-std/Vm.sol";
 
 import {IReferralRegistryV2Surface} from "./utils/IReferralRegistryV2Surface.sol";
 import {ReferralRegistryV2Fixture} from "./utils/ReferralRegistryV2Fixture.sol";
-import {ReferralRegistryDeclarations} from "../../../src/registry/ReferralRegistryDeclarations.sol";
+import {ReferralRegistryDeclarations} from "../../src/registry/ReferralRegistryDeclarations.sol";
 
 /**
  * @dev Tracked vault stand-in that holds a cohort book: answers the
